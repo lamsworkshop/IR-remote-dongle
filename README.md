@@ -1,4 +1,4 @@
-# IR Remote Dongle
+# IR Remote Hub
 
 The dongle converts Uint8Array to IR flashing and vice versa. It makes use of an ESP01 as a websocket server which serves at most 4 clients simultaneously.
 
@@ -8,8 +8,7 @@ You must visit [sbprojects](https://www.sbprojects.net/knowledge/ir/index.php) t
 
 ## Access Dongle from webpages
 
-* [remote.html](https://www.lamsworkshop.infinityfreeapp.com/remote.html)
-* [learn.html](https://www.lamsworkshop.infinityfreeapp.com/learn.html)
+* [hub.html](https://www.lamsworkshop.infinityfreeapp.com/hub.html)
 
 ## Sending IR code to dongle in Uint8Array
 
