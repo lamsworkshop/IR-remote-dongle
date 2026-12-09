@@ -24,13 +24,13 @@ You must visit [sbprojects](https://www.sbprojects.net/knowledge/ir/index.php) t
 * `0b00001001` = 4 numbers of 0 = "0000"
 * `0b10001101` = 6 numbers of 1 = "111111"
 
-## Point your remote to the Dongle
+## Point your remote to the Hub
 
 * Send an empty string to dongle to initiate IR LEARN MODE.
 * Return Uint8Array of MARK/SPACE in unit of 19.2 us
 * The array start with MARK and then SPACE alternatingly
 * For MARK/SPACE shorter than 128 units takes only one byte with MSB = 0
-* For MARK/SPACE longer than 127 units takes two bytes, first byte MSB = 1, the value is calculated to `byte1` + (`byte2` - 1) * 127
+* For MARK/SPACE longer than 127 units takes two bytes, first byte MSB = 1, the value is calculated to `byte1` + (`byte2` - 1) * 128
 
 ## Text Frame Handling
 
