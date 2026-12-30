@@ -32,3 +32,21 @@ function encode_sirc20(cmd, adr, ext) {
 	}
 	return new Uint8Array([83, 24, 0xF4, ...data, 0x2B, 0x80, 12]);
 }
+
+/*
+function encode_sharp(adr, cmd) {
+	const num = (5 << 13) + (cmd << 5) + adr;
+	const num1 = (6 << 13) + ((255 - cmd) << 5) + adr;
+	const text = num.toString(2);
+	const string = text.replaceAll("1", "10").split("").reverse().join("");
+	const text1 = num1.toString(2);
+	const string1 = text1.replaceAll("1", "10").split("").reverse().join("");
+	const encoded = new TextEncoder().encode(string);
+	const encoded1 = new TextEncoder().encode(string1);
+	for (let i = 0; i < encoded.length; i++)
+		encoded[i] = encoded[i] == 48 ? 0x88 : 0x08;
+	for (let i = 0; i < encoded1.length; i++)
+		encoded1[i] = encoded1[i] == 48 ? 0x88 : 0x08;
+	return new Uint8Array([88,12, ...encoded, 107,107,107, ...encoded1, 107,107,107, 0x80, encoded.length + encoded1.length + 6]);
+}
+*/

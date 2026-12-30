@@ -1,9 +1,9 @@
-function decode_ir(byteArray) {
+function decode_ir(byteArray) { // normalize data to number of bits
 	let i = 0;
 	let data = [];
 	while (byteArray[i]) {
 		let d = byteArray[i++];
-		if (d > 127) d += (byteArray[i++] - 1) * 127;
+		if (d > 127) d += (byteArray[i++] - 1) * 128;
 		data.push(d);
 	}
 	for (i = 0; i < data.length; i++)	// adjustment for RC filter
@@ -19,6 +19,7 @@ function decode_array(array) {
 	let string = decode_nec(array);
 	if (string === "NAK") string = decode_rc6(array);
 	if (string === "NAK") string = decode_sirc(array);
+	if (string === "NAK") string = decode_sharp(array);
 	return string;
 }
 
@@ -82,4 +83,20 @@ function decode_sirc(data) {
 	case 1048576: return `SIRC(20): ${word & 127} ${(word >> 7) & 31} ${word >> 12}`;
 	default: return "NAK";
 	}
+}
+
+function decode_sharp(data) {
+	if (data.length < 31) return "NAK";
+	let word = 0;
+	for (let i = 28; i >= 0; i -= 2) {
+		word <<= 1;
+		if (data[i] != 1) return "NAK";
+		if (data[i + 1] == 3) continue;
+		if ((data[i + 1] == 7)||(data[i + 1] == 8)) word++;
+		else return "NAK";
+	}
+	const adr = word & 31;
+	const cmd = (word >> 5) & 255;
+	const exp = word >> 13;
+	return exp == 1 ? `SHARP: ${adr} ${cmd}` : "NAK";
 }
