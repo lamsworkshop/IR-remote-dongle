@@ -91,8 +91,8 @@ function decode_sharp(data) {
 	for (let i = 28; i >= 0; i -= 2) {
 		word <<= 1;
 		if (data[i] != 1) return "NAK";
-		if (data[i + 1] == 3) continue;
-		if ((data[i + 1] == 7)||(data[i + 1] == 8)) word++;
+		if ((data[i + 1] > 2)&&(data[i + 1] < 6)) continue;
+		if ((data[i + 1] > 6)&&(data[i + 1] < 10)) word++;
 		else return "NAK";
 	}
 	const adr = word & 31;
